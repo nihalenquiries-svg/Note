@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIHAL NOTE</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#f2f2f2;
+  text-align:center;
+}
+
+#loginPage, #mainPage{
+  display:none;
+  padding:40px;
+}
+
+button{
+  padding:12px 20px;
+  font-size:16px;
+  cursor:pointer;
+  border:none;
+  border-radius:6px;
+}
+
+#googleBtn{
+  background:black;
+  color:white;
+}
+
+#logoutBtn{
+  position:absolute;
+  right:20px;
+  top:20px;
+}
+
+textarea{
+  width:90%;
+  max-width:500px;
+  height:120px;
+  padding:10px;
+  font-size:16px;
+  margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <h1>Welcome to Nihal Note</h1>
+  <button id="googleBtn">Sign in with Google</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+  <button id="logoutBtn">Logout</button>
+  <h1>NIHAL NOTE</h1>
+  <textarea id="noteInput" placeholder="Type your note..."></textarea>
+  <br><br>
+  <button id="saveBtn">Save</button>
+</div>
+
+<!-- Firebase Script -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8PgwsZbz-ywK-BqrNkmglxfmnRmAPvWc",
+  authDomain: "nihal-notepad.firebaseapp.com",
+  projectId: "nihal-notepad",
+  storageBucket: "nihal-notepad.firebasestorage.app",
+  messagingSenderId: "517527880045",
+  appId: "1:517527880045:web:86d913291d8cff35c1da64",
+  measurementId: "G-JPCFRFW650"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginPage = document.getElementById("loginPage");
+const mainPage = document.getElementById("mainPage");
+
+onAuthStateChanged(auth,(user)=>{
+  if(user){
+    loginPage.style.display="none";
+    mainPage.style.display="block";
+  }else{
+    loginPage.style.display="block";
+    mainPage.style.display="none";
+  }
+});
+
+document.getElementById("googleBtn").onclick=()=>{
+  signInWithPopup(auth,provider).catch(()=>alert("Login Failed"));
+};
+
+document.getElementById("logoutBtn").onclick=()=>{
+  signOut(auth);
+};
+
+/* Simple Local Storage Save */
+let notes = JSON.parse(localStorage.getItem("notes")||"[]");
+const input = document.getElementById("noteInput");
+
+document.getElementById("saveBtn").onclick=()=>{
+  if(input.value.trim()){
+    notes.push(input.value);
+    localStorage.setItem("notes",JSON.stringify(notes));
+    input.value="";
+    alert("Saved");
+  }
+};
+</script>
+
+</body>
+</html>
