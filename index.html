@@ -4,117 +4,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NIHAL NOTE</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 <style>
-body{
-  margin:0;
-  font-family:'Segoe UI',sans-serif;
-  background:#f2f2f2;
-  text-align:center;
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;transition:0.3s;}
+body{background:#f2f2f2;min-height:100vh;}
+
+/* -------- LOGIN PAGE -------- */
+#loginPage{
+display:flex;
+flex-direction:column;
+align-items:center;
+background:white;
+min-height:100vh;
 }
 
-#loginPage, #mainPage{
-  display:none;
-  padding:40px;
+#welcomeImg{
+max-width:80%;
+margin-top:40px;
 }
 
-button{
-  padding:12px 20px;
-  font-size:16px;
-  cursor:pointer;
-  border:none;
-  border-radius:6px;
+.buttonContainer{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+flex-wrap:wrap;
 }
 
-#googleBtn{
-  background:black;
-  color:white;
+#googleButton{
+display:flex;
+align-items:center;
+background:black;
+color:white;
+border:none;
+padding:18px 32px;
+font-size:22px;
+cursor:pointer;
+border-radius:5px;
+text-decoration:none;
 }
 
-#logoutBtn{
-  position:absolute;
-  right:20px;
-  top:20px;
+#googleButton img{
+width:32px;
+margin-right:12px;
+}
+
+#headIcon{
+width:160px;
+}
+
+/* -------- MAIN NOTEPAD -------- */
+#mainPage{display:none;}
+
+.container{display:flex;min-height:100vh;}
+
+.sidebar{
+width:80px;
+background:#f2f2f2;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding-top:40px;
+gap:40px;
+border-right:1px solid #e0e0e0;
+}
+
+.sidebar i{font-size:28px;color:#333;cursor:pointer;}
+
+.main{
+flex:1;
+padding:20px 40px 20px 0;
+position:relative;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+}
+
+.big-title{
+font-size:36px;
+font-weight:800;
+margin:20px 0 20px 30px;
+}
+
+.textarea-container{
+position:relative;
+width:100%;
+max-width:500px;
+margin-left:20px;
 }
 
 textarea{
-  width:90%;
-  max-width:500px;
-  height:120px;
-  padding:10px;
-  font-size:16px;
-  margin-top:20px;
+width:100%;
+height:100px;
+padding:15px;
+font-size:16px;
+border-radius:8px;
+border:1px solid #ccc;
+resize:none;
+}
+
+.send-btn{
+position:absolute;
+right:8px;
+bottom:8px;
+width:24px;
+cursor:pointer;
+}
+
+.pencil{
+position:absolute;
+right:20px;
+top:50%;
+transform:translateY(-50%);
+font-size:120px;
+color:#111;
+}
+
+#logoutBtn{
+position:absolute;
+top:20px;
+right:20px;
+padding:8px 15px;
+cursor:pointer;
 }
 </style>
 </head>
+
 <body>
 
 <!-- LOGIN PAGE -->
 <div id="loginPage">
-  <h1>Welcome to Nihal Note</h1>
-  <button id="googleBtn">Sign in with Google</button>
+<img id="welcomeImg" src="https://i.ibb.co/x8FhLbPT/20260212-155800.png">
+<div class="buttonContainer">
+<a id="googleButton" href="#">
+<img src="https://i.ibb.co/v4BGq6Mn/20260212-151953.png">
+Sign in with Google
+</a>
+<img id="headIcon" src="https://i.ibb.co/mVN6b7JW/20260212-155830.png">
+</div>
 </div>
 
 <!-- MAIN PAGE -->
 <div id="mainPage">
-  <button id="logoutBtn">Logout</button>
-  <h1>NIHAL NOTE</h1>
-  <textarea id="noteInput" placeholder="Type your note..."></textarea>
-  <br><br>
-  <button id="saveBtn">Save</button>
+<button id="logoutBtn">Logout</button>
+
+<div class="container">
+<div class="sidebar">
+<i class="material-icons">folder</i>
+<i class="material-icons">edit</i>
+<i class="material-icons">delete</i>
 </div>
 
-<!-- Firebase Script -->
+<div class="main">
+<h1 class="big-title">NIHAL NOTE</h1>
+
+<div class="textarea-container">
+<textarea id="noteInput" placeholder="Type your note..."></textarea>
+<img id="sendBtn" class="send-btn" src="https://i.ibb.co/XkswqZhb/Picsart-26-02-12-04-22-19-582.png">
+</div>
+
+<div class="pencil">✏</div>
+</div>
+</div>
+</div>
+
+<!-- Firebase -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC8PgwsZbz-ywK-BqrNkmglxfmnRmAPvWc",
-  authDomain: "nihal-notepad.firebaseapp.com",
-  projectId: "nihal-notepad",
-  storageBucket: "nihal-notepad.firebasestorage.app",
-  messagingSenderId: "517527880045",
-  appId: "1:517527880045:web:86d913291d8cff35c1da64",
-  measurementId: "G-JPCFRFW650"
+apiKey: "AIzaSyC8PgwsZbz-ywK-BqrNkmglxfmnRmAPvWc",
+authDomain: "nihal-notepad.firebaseapp.com",
+projectId: "nihal-notepad",
+storageBucket: "nihal-notepad.firebasestorage.app",
+messagingSenderId: "517527880045",
+appId: "1:517527880045:web:86d913291d8cff35c1da64"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
-const loginPage = document.getElementById("loginPage");
-const mainPage = document.getElementById("mainPage");
+const loginPage=document.getElementById("loginPage");
+const mainPage=document.getElementById("mainPage");
 
 onAuthStateChanged(auth,(user)=>{
-  if(user){
-    loginPage.style.display="none";
-    mainPage.style.display="block";
-  }else{
-    loginPage.style.display="block";
-    mainPage.style.display="none";
-  }
+if(user){
+loginPage.style.display="none";
+mainPage.style.display="block";
+}else{
+loginPage.style.display="block";
+mainPage.style.display="none";
+}
 });
 
-document.getElementById("googleBtn").onclick=()=>{
-  signInWithPopup(auth,provider).catch(()=>alert("Login Failed"));
+document.getElementById("googleButton").onclick=(e)=>{
+e.preventDefault();
+signInWithPopup(auth,provider).catch(()=>alert("Login Failed"));
 };
 
 document.getElementById("logoutBtn").onclick=()=>{
-  signOut(auth);
+signOut(auth);
 };
 
-/* Simple Local Storage Save */
-let notes = JSON.parse(localStorage.getItem("notes")||"[]");
-const input = document.getElementById("noteInput");
-
-document.getElementById("saveBtn").onclick=()=>{
-  if(input.value.trim()){
-    notes.push(input.value);
-    localStorage.setItem("notes",JSON.stringify(notes));
-    input.value="";
-    alert("Saved");
-  }
+/* Simple save */
+let notes=JSON.parse(localStorage.getItem("notes")||"[]");
+document.getElementById("sendBtn").onclick=()=>{
+let input=document.getElementById("noteInput");
+if(input.value.trim()){
+notes.push(input.value);
+localStorage.setItem("notes",JSON.stringify(notes));
+input.value="";
+alert("Saved");
+}
 };
 </script>
 
